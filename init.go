@@ -64,8 +64,8 @@ var ListenTCP func(network string, laddr string) (net.Listener, error) = func(ne
 	return net.ListenTCP(network, la)
 }
 
-// custom listener for UDP request from clients
-var ListenUDP func(network string, laddr string) (net.PacketConn, error) = func(network string, laddr string) (net.PacketConn, error) {
+// custom listener for outgoing requests in full cone NAT mode (used without remote address)
+var BindOutUDP func(network string, laddr string) (net.PacketConn, error) = func(network string, laddr string) (net.PacketConn, error) {
 	var la *net.UDPAddr
 	if laddr != "" {
 		var err error
@@ -76,3 +76,6 @@ var ListenUDP func(network string, laddr string) (net.PacketConn, error) = func(
 	}
 	return net.ListenUDP(network, la)
 }
+
+// custom listener for UDP request from clients
+var ListenUDP = BindOutUDP
