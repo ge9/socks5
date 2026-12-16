@@ -50,3 +50,9 @@ var DialUDP func(network string, laddr, raddr string) (net.Conn, error) = func(n
 	ra = a.(*net.UDPAddr)
 	return net.DialUDP(network, la, ra)
 }
+
+// custom listeners for server
+var ListenTCP = net.Listen
+
+// custom listener for UDP request from clients
+var ListenUDP = net.ListenPacket
