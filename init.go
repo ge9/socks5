@@ -56,3 +56,6 @@ var ListenTCP = net.Listen
 
 // custom listener for UDP request from clients
 var ListenUDP = net.ListenPacket
+
+// custom listener for outgoing requests in full cone NAT mode (used without remote address)
+var BindOutUDP = ListenUDP
